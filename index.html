@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Babbo Natale - Ginevra</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body,html{width:100%;height:100%;background:#000;overflow:hidden;color:#fff}
+#s1{position:fixed;inset:0;background:#1a0f0f;z-index:100;display:flex;flex-direction:column;justify-content:center;padding:24px;gap:14px}
+#s1 h2{color:#ff4d4d;text-align:center;font-size:24px}
+#s1 label{font-size:14px;color:#ccc;margin-bottom:-8px}
+#s1 input,#s1 select{width:100%;padding:14px;border-radius:12px;border:1px solid #444;background:#2b1d1d;color:#fff;font-size:16px}
+#b0{padding:16px;border-radius:14px;border:none;background:#2ecc71;color:#fff;font-size:18px;font-weight:bold;margin-top:10px}
+#s2{position:relative;width:100%;height:100%;display:none}
+video{width:100%;height:100%;object-fit:cover}
+.tb{position:absolute;top:45px;left:0;right:0;text-align:center;text-shadow:0 2px 10px #000;z-index:10}
+.tb h1{font-size:28px}
+.tb p{font-size:17px;margin-top:4px}
+#st{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:20px;background:rgba(0,0,0,.65);font-size:14px}
+.ct{position:absolute;bottom:55px;left:0;right:0;display:flex;justify-content:center;gap:45px;z-index:10}
+.bc{width:76px;height:76px;border-radius:50%;border:none;display:flex;justify-content:center;align-items:center;font-size:32px;box-shadow:0 4px 15px #000}
+#bm{background:rgba(255,255,255,.3);color:#fff}
+#bm.on{background:#3498db;animation:p 1.2s infinite}
+#bh{background:#e74c3c;color:#fff}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(52,152,219,.7)}70%{box-shadow:0 0 0 22px transparent}100%{box-shadow:0 0 0 0 transparent}}
+#s3{position:fixed;inset:0;background:#111;z-index:200;display:none;flex-direction:column;justify-content:center;align-items:center;gap:20px}
+</style>
+</head>
+<body>
+<div id="s1">
+<h2>🎅 Chiama per Ginevra</h2>
+<label>Come iniziamo la chiamata?</label>
+<select id="md">
+<option value="ok">🎄 Chiacchierata magica sul Natale</option>
+<option value="no">⚠️ Avviso: oggi non fa la brava</option>
+</select>
+<label>Cosa le vuoi dire / contesto (facoltativo):</label>
+<input type="text" id="nt" placeholder="Es. Non vuole mangiare">
+<label>Chiave API Google AI Studio:</label>
+<input type="password" id="ak" placeholder="Incolla qui la tua chiave">
+<button id="b0">Avvia Videochiamata 📞</button>
+</div>
+<div id="s2">
+<video id="vd" src="babbo.mp4" autoplay loop muted playsinline></video>
+<div class="tb">
+<h1>Babbo Natale 🎅</h1>
+<p id="tm">00:00</p>
+<div id="st">Tocca il microfono per parlare</div>
+</div>
+<div class="ct">
+<button id="bm" class="bc">🎤</button>
+<button id="bh" class="bc">📵</button>
+</div>
+</div>
+<div id="s3">
+<h2>Chiamata terminata 🎄</h2>
+<p style="opacity:.7">Babbo Natale è tornato dalle sue renne!</p>
+<button onclick="location.reload()" style="padding:14px 28px;border-radius:12px;border:none;background:#2ecc71;color:#fff;font-size:16px">Nuova chiamata</button>
+</div>
+<script>
+const g=id=>document.getElementById(id),s1=g('s1'),s2=g('s2'),s3=g('s3'),vd=g('vd'),st=g('st'),bm=g('bm'),bh=g('bh'),tm=g('tm');
+let key='',sys='',conv=[],sec=0,iv;
+window.onload=()=>{const k=localStorage.getItem('g_k');if(k)g('ak').value=k};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=new SR();
+rec.lang='it-IT';rec.interimResults=false;
+g('b0').onclick=()=>{
+const md=g('md').value,nt=g('nt').value.trim();
+key=g('ak').value.trim();
+if(!key){alert('Incolla la chiave!');return}
+localStorage.setItem('g_k',key);
+s1.style.display='none';s2.style.display='block';vd.play();
+iv=setInterval(()=>{sec++;tm.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000);
+const ctx=md==='no'?'Oggi gli elfi ti hanno detto che Ginevra non sta facendo la brava ('+(nt||'fa i capricci')+'). Spiegale con dolcezza e fermezza che se non fa subito la brava non puoi portarle ne il tablet ne il trampolino per Natale.':'Inizia con allegria parlando della magia del Natale! '+(nt?'Nota: '+nt:'');
+sys='Sei il vero Babbo Natale dal Polo Nord in videochiamata con Ginevra, bimba di 3 anni (a volte parla anche suo cugino). REGOLE: 1. Solo parole dolci, gentili, educate e magiche per 3 anni, mai parolacce o cose brutte. 2. Rispondi in modo interattivo solo dentro il mondo del Natale (Polo Nord, renne, Rudolph, elfi, slitta, neve, biscotti, albero) e al massimo parla della Befana. Se chiedono altro riporta il discorso sul Natale. 3. Ginevra vuole un tablet e un trampolino: non ripeterli sempre, ma se li chiede o se dicono che non fa la brava, avvisala dolcemente che senza fare la brava niente tablet e niente trampolino sulla slitta (ma se fa la brava arrivano). 4. Massimo 2 frasi corte per volta. Ogni tanto fai Oh, oh, oh! '+ctx;
+say(md==='no'?'Oh, oh, oh... Ciao Ginevra! Qui al Polo Nord gli elfi mi hanno detto che oggi non stai facendo la brava! E vero?':'Oh, oh, oh! Ciao Ginevra! Qui al Polo Nord nevica tanto e le renne ti salutano! Sei pronta per il Natale?');
+};
+bm.onclick=()=>{window.speechSynthesis.cancel();try{rec.start();bm.classList.add('on');st.textContent='Babbo Natale ti ascolta... 👂'}catch(e){}};
+rec.onresult=async e=>{
+bm.classList.remove('on');
+const txt=e.results[0][0].transcript;
+st.textContent='Babbo Natale sta pensando... ✨';
+conv.push({role:'user',parts:[{text:txt}]});
+try{
+const u='https://generativelanguage.'+'https://googleapis.com;
+const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system_instruction:{parts:[{text:sys}]},contents:conv,safetySettings:[{category:'HARM_CATEGORY_HARASSMENT',threshold:'BLOCK_LOW_AND_ABOVE'},{category:'HARM_CATEGORY_HATE_SPEECH',threshold:'BLOCK_LOW_AND_ABOVE'},{category:'HARM_CATEGORY_SEXUALLY_EXPLICIT',threshold:'BLOCK_LOW_AND_ABOVE'},{category:'HARM_CATEGORY_DANGEROUS_CONTENT',threshold:'BLOCK_LOW_AND_ABOVE'}]})});
+const d=await r.json(),rep=d.candidates[0].content.parts[0].text;
+conv.push({role:'model',parts:[{text:rep}]});say(rep);
+}catch(err){st.textContent='Non ho capito bene, riprova! 🎤'}
+};
+rec.onerror=()=>{bm.classList.remove('on');st.textContent='Non ho sentito bene, riprova! 🎤'};
+function say(t){
+st.textContent='Babbo Natale sta parlando... 🎅';
+const u=new SpeechSynthesisUtterance(t.replace(/[*#_]/g,''));
+u.lang='it-IT';u.pitch=.72;u.rate=.9;
+u.onend=()=>{st.textContent='Tocca il microfono per rispondere 🎤'};
+window.speechSynthesis.speak(u);
+}
+bh.onclick=()=>{window.speechSynthesis.cancel();clearInterval(iv);s2.style.display='none';s3.style.display='flex'};
+</script>
+</body>
+</html>
